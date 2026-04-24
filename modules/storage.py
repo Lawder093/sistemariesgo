@@ -59,3 +59,9 @@ def write_json_file(filename: str, data: Any) -> Path:
         raise StorageError(f"No fue posible escribir '{path.name}'.") from error
 
     return path
+
+
+def next_record_id(records: list[dict[str, Any]]) -> int:
+    """Obtiene el siguiente identificador numerico disponible."""
+
+    return max((int(record.get("id", 0) or 0) for record in records), default=0) + 1
