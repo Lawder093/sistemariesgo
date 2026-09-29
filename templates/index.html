@@ -1,231 +1,111 @@
-<!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sistema Profesional de Compras y Riesgo Crediticio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #f4efe6;
-      --ink: #102542;
-      --muted: #52616b;
-      --card: rgba(255, 255, 255, 0.88);
-      --line: rgba(16, 37, 66, 0.08);
-      --hero-a: #0f4c5c;
-      --hero-b: #e36414;
-      --hero-c: #fb8b24;
-    }
+{% extends "base.html" %}
 
-    body {
-      font-family: "DM Sans", sans-serif;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at top left, rgba(227, 100, 20, 0.20), transparent 32%),
-        radial-gradient(circle at top right, rgba(15, 76, 92, 0.22), transparent 28%),
-        linear-gradient(180deg, #faf7f2 0%, var(--bg) 100%);
-      min-height: 100vh;
-    }
+{% block title %}Resumen | Control de Compras{% endblock %}
 
-    h1, h2, h3, .display-score {
-      font-family: "Fraunces", serif;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, var(--hero-a), var(--hero-b) 56%, var(--hero-c));
-      color: #fff9f1;
-      border-radius: 28px;
-      overflow: hidden;
-      position: relative;
-      box-shadow: 0 28px 60px rgba(16, 37, 66, 0.16);
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: auto -5% -20% auto;
-      width: 260px;
-      height: 260px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.12);
-      filter: blur(2px);
-    }
-
-    .glass-card {
-      background: var(--card);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      border-radius: 24px;
-      box-shadow: 0 18px 40px rgba(16, 37, 66, 0.08);
-    }
-
-    .metric-card {
-      min-height: 148px;
-    }
-
-    .metric-label,
-    .subtle {
-      color: var(--muted);
-    }
-
-    .display-score {
-      font-size: clamp(3rem, 5vw, 4.8rem);
-      line-height: 1;
-      letter-spacing: -0.04em;
-    }
-
-    .score-chip {
-      min-width: 96px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 1.15rem;
-      border-radius: 999px;
-      padding: 0.55rem 0.9rem;
-    }
-
-    .score-pill {
-      width: 92px;
-      text-align: center;
-      font-weight: 700;
-      border-radius: 999px;
-      padding: 0.45rem 0.8rem;
-    }
-
-    .table-card {
-      overflow: hidden;
-    }
-
-    .table > :not(caption) > * > * {
-      padding-top: 1rem;
-      padding-bottom: 1rem;
-      border-bottom-color: var(--line);
-      vertical-align: middle;
-    }
-
-    .badge-soft-success {
-      color: #0f5132;
-      background-color: rgba(25, 135, 84, 0.12);
-    }
-
-    .badge-soft-warning {
-      color: #997404;
-      background-color: rgba(255, 193, 7, 0.18);
-    }
-
-    .badge-soft-danger {
-      color: #842029;
-      background-color: rgba(220, 53, 69, 0.14);
-    }
-
-    .formula-box {
-      border: 1px dashed rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 18px;
-    }
-
-    .loading-state,
-    .error-state {
-      min-height: 240px;
-      display: grid;
-      place-items: center;
-      text-align: center;
-    }
-
-    @media (max-width: 768px) {
-      .hero {
-        border-radius: 22px;
-      }
-
-      .display-score {
-        font-size: 3.4rem;
-      }
-    }
-  </style>
-</head>
-<body>
-  <main class="container py-4 py-lg-5">
-    <section class="hero p-4 p-lg-5 mb-4 mb-lg-5">
-      <div class="row g-4 align-items-center position-relative">
-        <div class="col-lg-7">
-          <p class="text-uppercase small fw-semibold mb-2">Dashboard actuarial</p>
-          <h1 class="display-5 mb-3">Sistema Profesional de Compras y Riesgo Crediticio</h1>
-          <p class="lead mb-4">
-            Monitoreo de proveedores con score de 0 a 100 calculado por atraso promedio,
-            uso de crédito y frecuencia de vencimiento.
-          </p>
-          <div class="formula-box p-3 d-inline-block">
-            <div class="small text-uppercase fw-semibold mb-1">Fórmula base</div>
-            <div class="fs-5">RemainingDays = CreditDays - (Today - PurchaseDate)</div>
-          </div>
-        </div>
-        <div class="col-lg-5">
-          <div id="lead-risk-card" class="glass-card p-4 h-100">
-            <div class="loading-state">
-              <div>
-                <div class="spinner-border text-light mb-3" role="status"></div>
-                <p class="mb-0">Cargando score principal...</p>
-              </div>
+{% block content %}
+  <section class="hero p-4 p-lg-5 mb-4 mb-lg-5">
+    <div class="row g-4 align-items-center position-relative">
+      <div class="col-lg-7">
+        <p class="text-uppercase small fw-semibold mb-2">Resumen operativo</p>
+        <h1 class="display-5 mb-3">Compras y seguimiento</h1>
+        <p class="lead mb-0">
+          Consulta la exposición de compras y prioriza los vencimientos con información verificable.
+        </p>
+      </div>
+      <div class="col-lg-5">
+        <div id="lead-risk-card" class="glass-card p-4 h-100">
+          <div class="loading-state">
+            <div>
+              <div class="spinner-border text-light mb-3" role="status"></div>
+              <p class="mb-0">Cargando mayor vencimiento...</p>
             </div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="row g-3 mb-4" id="summary-cards">
-      <div class="col-12">
-        <div class="glass-card p-4 loading-state">
-          <div>
-            <div class="spinner-border text-primary mb-3" role="status"></div>
-            <p class="mb-0">Preparando indicadores del dashboard...</p>
-          </div>
+  <section class="glass-card table-card mb-4" id="attention-section">
+    <div class="p-4 border-bottom">
+      <div class="section-title">
+        <div>
+          <h2 class="h3 mb-1">Qué requiere atención</h2>
+          <p class="subtle mb-0">Alertas derivadas de procesos, incidencias, inventario y obligaciones registradas.</p>
         </div>
       </div>
-    </section>
+    </div>
+    <div class="p-4" id="attention-content">
+      <p class="subtle mb-0">Cargando alertas...</p>
+    </div>
+  </section>
 
-    <section class="glass-card table-card">
-      <div class="p-4 border-bottom">
-        <div class="d-flex flex-column flex-lg-row justify-content-between gap-2">
-          <div>
-            <h2 class="h3 mb-1">Mapa de riesgo por proveedor</h2>
-            <p class="subtle mb-0">Clasificación: 0-30 Bajo, 31-70 Medio, 71-100 Alto.</p>
-          </div>
-          <div class="small subtle" id="fecha-corte">Fecha de corte: --</div>
+  <section class="row g-3 mb-4" id="summary-cards">
+    <div class="col-12">
+      <div class="glass-card p-4 loading-state">
+        <div>
+          <div class="spinner-border text-primary mb-3" role="status"></div>
+          <p class="mb-0">Preparando indicadores...</p>
         </div>
       </div>
-      <div class="table-responsive">
-        <table class="table align-middle mb-0">
-          <thead class="table-light">
-            <tr>
-              <th>Proveedor</th>
-              <th>Score</th>
-              <th>Nivel</th>
-              <th>Atraso promedio</th>
-              <th>Uso crédito</th>
-              <th>Frecuencia vencida</th>
-              <th>Monto total</th>
-              <th>Facturas vencidas</th>
-            </tr>
-          </thead>
-          <tbody id="providers-table">
-            <tr>
-              <td colspan="8">
-                <div class="loading-state">
-                  <div>
-                    <div class="spinner-border text-primary mb-3" role="status"></div>
-                    <p class="mb-0">Consultando `/api/dashboard`...</p>
-                  </div>
+    </div>
+  </section>
+
+  <section class="glass-card table-card">
+    <div class="p-4 border-bottom">
+      <div class="section-title">
+        <div>
+          <h2 class="h3 mb-1">Seguimiento por proveedor</h2>
+          <p class="subtle mb-0">Los registros se ordenan por monto vencido y días de atraso.</p>
+        </div>
+        <div class="small subtle" id="fecha-corte">Fecha de corte: --</div>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Proveedor</th>
+            <th>Atención</th>
+            <th>Atraso promedio</th>
+            <th>Facturas vencidas</th>
+            <th>Monto vencido</th>
+            <th>Monto total</th>
+          </tr>
+        </thead>
+        <tbody id="providers-table">
+          <tr>
+            <td colspan="6">
+              <div class="loading-state">
+                <div>
+                  <div class="spinner-border text-primary mb-3" role="status"></div>
+                  <p class="mb-0">Cargando proveedores...</p>
                 </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </main>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
+  <section class="glass-card table-card mt-4" id="qa-section">
+    <div class="p-4 border-bottom">
+      <div class="section-title">
+        <div>
+          <h2 class="h3 mb-1">Calidad de datos</h2>
+          <p class="subtle mb-0">Revisión automática de consistencia antes de operar.</p>
+        </div>
+        <div class="small subtle" id="qa-date">Última revisión: --</div>
+      </div>
+    </div>
+    <div class="p-4" id="qa-content">
+      <div class="loading-state"><div><div class="spinner-border text-primary mb-3" role="status"></div><p class="mb-0">Revisando información...</p></div></div>
+    </div>
+  </section>
+
+{% endblock %}
+
+{% block scripts %}
   <script>
     const currencyFormatter = new Intl.NumberFormat("es-MX", {
       style: "currency",
@@ -233,45 +113,31 @@
       maximumFractionDigits: 2
     });
 
-    const percentFormatter = new Intl.NumberFormat("es-MX", {
-      minimumFractionDigits: 0,
+    const numberFormatter = new Intl.NumberFormat("es-MX", {
       maximumFractionDigits: 2
     });
 
-    function softBadgeClass(level) {
-      if (level === "Alto") return "badge-soft-danger";
-      if (level === "Medio") return "badge-soft-warning";
-      return "badge-soft-success";
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
     }
 
-    function bootstrapColor(level) {
-      if (level === "Alto") return "danger";
-      if (level === "Medio") return "warning";
-      return "success";
+    function attentionBadge(level) {
+      return level === "Requiere atención" ? "badge-soft-danger" : "badge-soft-success";
     }
 
     function renderSummary(summary) {
       const cards = [
-        {
-          label: "Proveedores monitoreados",
-          value: summary.proveedores,
-          help: "Número total de contrapartes activas"
-        },
-        {
-          label: "Facturas evaluadas",
-          value: summary.compras,
-          help: "Operaciones incluidas en el score"
-        },
-        {
-          label: "Monto total expuesto",
-          value: currencyFormatter.format(summary.monto_total),
-          help: "Suma de compras actuales cargadas"
-        },
-        {
-          label: "Score promedio",
-          value: summary.score_promedio,
-          help: "Promedio del portafolio de proveedores"
-        }
+        { label: "Proveedores", value: summary.proveedores, help: "Proveedores registrados" },
+        { label: "Compras", value: summary.compras, help: "Registros de compra" },
+        { label: "Monto total", value: currencyFormatter.format(summary.monto_total), help: "Monto registrado" },
+        { label: "Monto vencido", value: currencyFormatter.format(summary.monto_vencido), help: `${summary.compras_vencidas} compra(s) vencida(s)` },
+        { label: "Procesos abiertos", value: summary.procesos_abiertos ?? "N/D", help: "Expedientes sin cierre" },
+        { label: "Alertas", value: summary.alertas ?? "N/D", help: "Reglas que requieren revisión" }
       ];
 
       document.getElementById("summary-cards").innerHTML = cards.map((card) => `
@@ -285,125 +151,108 @@
       `).join("");
     }
 
-    function renderLeadRisk(provider) {
-      const color = bootstrapColor(provider.clasificacion);
+    function renderLeadProvider(provider) {
       const metrics = provider.metricas;
       document.getElementById("lead-risk-card").innerHTML = `
         <div class="d-flex justify-content-between align-items-start gap-3 mb-4">
           <div>
-            <div class="text-uppercase small fw-semibold opacity-75 mb-2">Proveedor con mayor score</div>
-            <h2 class="h3 mb-1">${provider.proveedor}</h2>
-            <p class="mb-0 opacity-75">${provider.sector}</p>
+            <div class="text-uppercase small fw-semibold opacity-75 mb-2">Mayor monto vencido</div>
+            <h2 class="h3 mb-1">${escapeHtml(provider.proveedor)}</h2>
+            <p class="mb-0 opacity-75">${escapeHtml(provider.sector)}</p>
           </div>
-          <span class="badge bg-${color} score-chip">${provider.score}</span>
+          <span class="badge ${attentionBadge(provider.nivel_atencion)} attention-chip">${escapeHtml(provider.nivel_atencion)}</span>
         </div>
-        <div class="d-flex align-items-end gap-3 mb-3">
-          <div class="display-score">${provider.score}</div>
-          <div class="pb-2">
-            <div class="small opacity-75 mb-1">Clasificación</div>
-            <span class="badge bg-${color}">${provider.clasificacion}</span>
-          </div>
-        </div>
+        <div class="metric-value mb-2">${currencyFormatter.format(metrics.monto_vencido)}</div>
+        <div class="small opacity-75 mb-3">Monto vencido registrado</div>
         <div class="row g-3">
-          <div class="col-4">
-            <div class="small opacity-75">Atraso (40%)</div>
-            <div class="fs-5 fw-semibold">${metrics.componente_atraso}</div>
-          </div>
-          <div class="col-4">
-            <div class="small opacity-75">Uso (30%)</div>
-            <div class="fs-5 fw-semibold">${metrics.uso_credito_pct}%</div>
-          </div>
-          <div class="col-4">
-            <div class="small opacity-75">Frecuencia (30%)</div>
-            <div class="fs-5 fw-semibold">${metrics.frecuencia_vencida_pct}%</div>
-          </div>
+          <div class="col-4"><div class="small opacity-75">Atraso promedio</div><div class="fs-5 fw-semibold">${numberFormatter.format(metrics.atraso_promedio_dias)} días</div></div>
+          <div class="col-4"><div class="small opacity-75">Máximo atraso</div><div class="fs-5 fw-semibold">${metrics.dias_maximo_atraso} días</div></div>
+          <div class="col-4"><div class="small opacity-75">Vencidas</div><div class="fs-5 fw-semibold">${metrics.facturas_vencidas} / ${metrics.total_facturas}</div></div>
         </div>
       `;
     }
 
     function renderTable(providers) {
       const tbody = document.getElementById("providers-table");
-
       if (!providers.length) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="8" class="text-center py-5 subtle">No hay proveedores para mostrar.</td>
-          </tr>
-        `;
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center py-5 subtle">No hay proveedores para mostrar.</td></tr>';
         return;
       }
 
-      tbody.innerHTML = providers.map((provider) => `
-        <tr>
-          <td>
-            <div class="fw-semibold">${provider.proveedor}</div>
-            <div class="small subtle">${provider.contacto}</div>
-          </td>
-          <td>
-            <span class="score-pill text-bg-${bootstrapColor(provider.clasificacion)}">${provider.score}</span>
-          </td>
-          <td>
-            <span class="badge ${softBadgeClass(provider.clasificacion)}">${provider.clasificacion}</span>
-          </td>
-          <td>${percentFormatter.format(provider.metricas.atraso_promedio_dias)} días</td>
-          <td>${percentFormatter.format(provider.metricas.uso_credito_pct)}%</td>
-          <td>${percentFormatter.format(provider.metricas.frecuencia_vencida_pct)}%</td>
-          <td>${currencyFormatter.format(provider.metricas.monto_total_compras)}</td>
-          <td>${provider.metricas.facturas_vencidas} / ${provider.metricas.total_facturas}</td>
-        </tr>
-      `).join("");
+      tbody.innerHTML = providers.map((provider) => {
+        const metrics = provider.metricas;
+        return `
+          <tr>
+            <td><div class="fw-semibold">${escapeHtml(provider.proveedor)}</div><div class="small subtle">${escapeHtml(provider.contacto)}</div></td>
+            <td><span class="badge ${attentionBadge(provider.nivel_atencion)}">${escapeHtml(provider.nivel_atencion)}</span></td>
+            <td>${numberFormatter.format(metrics.atraso_promedio_dias)} días</td>
+            <td>${metrics.facturas_vencidas} / ${metrics.total_facturas}</td>
+            <td>${currencyFormatter.format(metrics.monto_vencido)}</td>
+            <td>${currencyFormatter.format(metrics.monto_total_compras)}</td>
+          </tr>
+        `;
+      }).join("");
     }
 
     function renderError() {
       document.getElementById("summary-cards").innerHTML = `
-        <div class="col-12">
-          <div class="glass-card error-state p-4">
-            <div>
-              <h2 class="h4 mb-2">No fue posible cargar el dashboard</h2>
-              <p class="subtle mb-0">Verifica que Flask esté ejecutándose y que la ruta <code>/api/dashboard</code> responda correctamente.</p>
-            </div>
+        <div class="col-12"><div class="glass-card error-state p-4"><div><h2 class="h4 mb-2">No fue posible cargar el resumen</h2><p class="subtle mb-0">No fue posible recuperar la información. Intenta nuevamente.</p></div></div></div>
+      `;
+      document.getElementById("lead-risk-card").innerHTML = '<div class="error-state"><div><h2 class="h4 mb-2">Sin información disponible</h2><p class="mb-0 opacity-75">No se pudo recuperar el proveedor con mayor vencimiento.</p></div></div>';
+      document.getElementById("providers-table").innerHTML = '<tr><td colspan="6" class="text-center py-5">Error al consultar el servicio.</td></tr>';
+    }
+
+    function renderQa(report) {
+      const statusClass = report.estado === "Aprobado" ? "badge-soft-success" : "badge-soft-warning";
+      const summary = report.resumen;
+      document.getElementById("qa-date").textContent = `Última revisión: ${report.fecha_revision}`;
+      document.getElementById("qa-content").innerHTML = `
+        <div class="d-flex flex-wrap align-items-center gap-3 mb-3"><span class="badge ${statusClass} fs-6 px-3 py-2">${report.estado}</span><span class="subtle">${summary.aprobadas} de ${summary.validaciones} validaciones aprobadas</span></div>
+        <div class="row g-3">${report.validaciones.map((check) => `
+          <div class="col-12 col-lg-6"><div class="qa-check d-flex justify-content-between gap-3 align-items-start"><div><div class="fw-semibold">${escapeHtml(check.nombre)}</div><div class="small subtle">${escapeHtml(check.detalle)}</div>${(check.referencias_afectadas || []).length ? `<div class="small text-danger mt-2"><strong>Registros:</strong> ${(check.referencias_afectadas || []).slice(0, 6).map((record) => escapeHtml(record.referencia)).join(", ")}</div>` : ""}</div><span class="badge ${check.estado === "Aprobado" ? "badge-soft-success" : "badge-soft-warning"}">${escapeHtml(check.estado)}</span></div></div>
+        `).join("")}</div>
+      `;
+    }
+
+    function renderAttention(processIndicators) {
+      const alerts = processIndicators.alertas || [];
+      const content = document.getElementById("attention-content");
+      if (!alerts.length) {
+        content.innerHTML = '<div class="alert alert-success mb-0">No hay alertas de procesos, incidencias o pagos con la información registrada.</div>';
+        return;
+      }
+      content.innerHTML = `<div class="row g-3">${alerts.map((alert) => `
+        <div class="col-12 col-lg-6">
+          <div class="qa-check d-flex justify-content-between gap-3 align-items-start">
+            <div><div class="fw-semibold">${escapeHtml(alert.mensaje)}</div><div class="small subtle">${escapeHtml(alert.tipo)}${alert.folio ? ` · ${escapeHtml(alert.folio)}` : ""}</div></div>
+            ${alert.proceso_id ? `<a class="btn btn-sm btn-outline-primary" href="/procesos/${alert.proceso_id}">Abrir</a>` : ""}
           </div>
         </div>
-      `;
-
-      document.getElementById("lead-risk-card").innerHTML = `
-        <div class="error-state">
-          <div>
-            <h2 class="h4 mb-2">Sin score disponible</h2>
-            <p class="mb-0 opacity-75">No se pudo recuperar la información del proveedor principal.</p>
-          </div>
-        </div>
-      `;
-
-      document.getElementById("providers-table").innerHTML = `
-        <tr>
-          <td colspan="8" class="text-center py-5">Error al consultar el servicio.</td>
-        </tr>
-      `;
+      `).join("")}</div>`;
     }
 
     async function loadDashboard() {
       try {
         const response = await fetch("/api/dashboard");
-        if (!response.ok) {
-          throw new Error("Respuesta no valida del servidor");
-        }
-
+        if (!response.ok) throw new Error("Respuesta no válida del servidor");
         const data = await response.json();
         renderSummary(data.resumen);
         renderTable(data.proveedores);
+        renderAttention(data.procesos || { alertas: [] });
         document.getElementById("fecha-corte").textContent = `Fecha de corte: ${data.fecha_corte}`;
-
-        if (data.proveedores.length > 0) {
-          renderLeadRisk(data.proveedores[0]);
-        }
+        if (data.proveedores.length) renderLeadProvider(data.proveedores[0]);
       } catch (error) {
         console.error(error);
         renderError();
       }
     }
 
-    loadDashboard();
+    async function loadQa() {
+      const response = await fetch("/api/qa");
+      if (!response.ok) throw new Error("No fue posible revisar la calidad de los datos");
+      renderQa(await response.json());
+    }
+
+    Promise.all([loadDashboard(), loadQa()]).catch((error) => console.error(error));
   </script>
-</body>
-</html>
+{% endblock %}

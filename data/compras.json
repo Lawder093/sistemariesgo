@@ -17,7 +17,8 @@
     "descripcion": "Tornilleria estructural M12",
     "fecha_compra": "2026-03-22",
     "dias_credito": 20,
-    "monto_total": 9000.0
+    "monto_total": 9000.0,
+    "estado": "En proceso"
   },
   {
     "id": 3,
